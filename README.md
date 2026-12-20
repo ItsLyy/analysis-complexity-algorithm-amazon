@@ -45,30 +45,6 @@ Only the `title` column is loaded. Titles are converted to lowercase once before
 - The execution order alternates between iterative-first and recursive-first.
 - The two algorithms' counts are checked for equality.
 
-## Complexity analysis
-
-Let:
-- `n` = number of product titles
-- `S` = cost of one `includes()` call, depending on the title and brand string lengths
-
-The iterative version performs one `includes()` call per title:
-
-`T(n) = O(nS)`
-
-The recursive version divides the range into two halves and performs one `includes()` call at each leaf:
-
-`T(n) = 2T(n/2) + O(S)`
-
-By the Master Theorem:
-
-`T(n) = O(nS)`
-
-If the assignment treats each `includes()` call as one high-level operation, then `S = O(1)` for the simplified model, and both algorithms are `O(n)`.
-
-The recursive version uses `O(log n)` call-stack space because it splits the range in half. The iterative version uses `O(1)` auxiliary space, excluding the already-loaded input array.
-
-Important: JavaScript does not specify the exact internal substring-search algorithm used by `includes()`. Do not claim that every `includes()` call is literally constant time at the character level. State clearly which complexity model you use.
-
 ## Matching rule
 
 A title is counted once if it contains the brand as a substring. For example, searching for `Apple` also matches `Pineapple`. If whole-word matching is required, the matching rule should be changed consistently in both algorithms.
