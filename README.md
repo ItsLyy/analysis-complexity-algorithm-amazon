@@ -5,8 +5,6 @@ This project compares two ways to count how many Amazon product titles contain a
 1. Iterative algorithm
 2. Recursive divide-and-conquer algorithm
 
-It uses JavaScript's built-in `String.prototype.includes()` for the title substring check. The focus is the traversal/counting strategy, not implementing a substring-search algorithm.
-
 ## Requirements
 
 - Node.js 18 or newer
